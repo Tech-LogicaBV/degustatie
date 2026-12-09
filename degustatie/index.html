@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wijndegustatie-app – Marketing</title>
+<style>
+:root{--bg:#f8f1e4;--card:#fffaf0;--ink:#2b1d1a;--mute:#6f5d55;--line:#e6d9c0;--wine:#7b1e3a;--wine2:#a8405c;--gold:#b8893b;--soft:#f3e6d2;--ok:#2f6b3f}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1514;--card:#2a1f1d;--ink:#f3e9dc;--mute:#bba99c;--line:#46342f;--wine:#c4607c;--wine2:#a8405c;--gold:#d3a95a;--soft:#34261f;--ok:#7fc08f}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em;color:var(--wine)}
+h1{font-size:clamp(28px,7vw,42px)}h2{font-size:clamp(22px,5vw,28px)}h3{font-size:19px}
+p{margin:0 0 1em}
+a{color:var(--wine)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header.top{background:#7b1e3a;color:#fff;padding:18px 0 0}
+header.top .brand{display:flex;align-items:center;gap:12px;padding-bottom:14px}
+header.top .dot{width:38px;height:38px;border-radius:50%;background:#b8893b;display:grid;place-items:center;font:700 20px Georgia,serif;color:#fff}
+header.top b{font:700 20px Georgia,serif;letter-spacing:.2px}
+header.top small{display:block;opacity:.8;font-size:13px}
+nav.tabs{display:flex;gap:6px;overflow-x:auto}
+nav.tabs button{flex:1 0 auto;border:0;background:transparent;color:#f3dfe4;font:600 16px Georgia,serif;padding:13px 18px;border-radius:14px 14px 0 0;cursor:pointer;min-height:48px}
+nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--wine)}
+@media (prefers-color-scheme:dark){nav.tabs button[aria-selected=true]{color:#f3e9dc}}
+main{padding:26px 0 60px}
+section.view{display:none}section.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:0 0 18px}
+.hero{background:linear-gradient(160deg,#7b1e3a,#a8405c);color:#fff;border:0}
+.hero h1{color:#fff}.hero p{color:#fbeaee;font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 24px;border-radius:16px;border:2px solid var(--wine);background:var(--wine);color:#fff;font:700 17px system-ui,sans-serif;cursor:pointer;text-decoration:none}
+@media (prefers-color-scheme:dark){.btn{color:#1c1514}}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.ghost{background:transparent;color:var(--wine)}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:15px}
+.btn:focus-visible,nav.tabs button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.stat{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.stat .big{font:700 clamp(54px,16vw,84px)/1 Georgia,serif;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.feat{display:flex;gap:12px;align-items:flex-start;margin:0}
+.feat i{flex:0 0 28px;height:28px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px;margin-top:2px}
+@media (prefers-color-scheme:dark){.feat i{color:#1c1514}}
+.dots{display:flex;gap:8px;margin:6px 0 0}.dots span{width:16px;height:16px;border-radius:50%}
+.lede{color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px}
+.emailframe{background:#e9e3d6;border-radius:20px;padding:14px;margin:0 0 18px}
+.emailframe .meta{font:14px system-ui;color:#4a3f38;padding:4px 6px 12px}
+.emailframe .meta b{color:#2b1d1a}
+#mail-root{background:#fff;border-radius:12px;overflow:hidden;color:#2b1d1a}
+.note{background:var(--soft);border:1px solid var(--gold);border-left:6px solid var(--gold);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.note.big{font-size:18px}
+.note ul{margin:.4em 0 0;padding-left:1.2em}
+.drop{display:block;border:2px dashed var(--gold);border-radius:18px;padding:26px 16px;text-align:center;background:var(--card);cursor:pointer}
+.drop.has{border-style:solid;border-color:var(--ok)}
+.drop input{display:none}
+label.f{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],input[type=email]{width:100%;font:inherit;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);min-height:50px}
+dl.kv{margin:0;display:grid;gap:10px}
+dl.kv div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:8px 0}
+dl.kv dt{color:var(--mute);font-size:14px}
+dl.kv dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.copy{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;min-height:40px;padding:6px 12px;font:600 14px system-ui;cursor:pointer;margin-left:8px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;display:flex;gap:12px;margin:0 0 12px}
+.steps li::before{content:counter(s);flex:0 0 32px;height:32px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font:700 16px Georgia}
+.msg{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--soft);display:none}
+.msg.on{display:block}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#2b1d1a;color:#fff;padding:12px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}
+.toast.on{opacity:1}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:10px 0 40px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><div class="dot">W</div><div><b>Wijndegustatie</b><small>De proef-app voor uw degustatie</small></div></div>
+    <nav class="tabs" role="tablist" aria-label="Onderdelen">
+      <button role="tab" id="t-email" data-v="email" aria-selected="true">E-mail</button>
+      <button role="tab" id="t-betalen" data-v="betalen" aria-selected="false">Betaalpagina</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- EMAIL -->
+<section class="view on" id="v-email" role="tabpanel" aria-labelledby="t-email">
+  <h2>E-mail naar potentiële klanten</h2>
+  <p class="lede">Zo ziet de e-mail eruit. Kopieer hem rechtstreeks in uw e-mailprogramma, of gebruik de HTML-code voor uw nieuwsbriefdienst.</p>
+  <div class="toolbar">
+    <button class="btn" id="copy-rich">Kopieer e-mail</button>
+    <button class="btn ghost" id="copy-html">Kopieer HTML-code</button>
+  </div>
+  <div class="emailframe">
+    <div class="meta"><b>Onderwerp:</b> Tot 30% meer wijn verkocht na uw degustatie, met uw eigen proef-app</div>
+    <div id="mail-root"></div>
+  </div>
+</section>
+
+<!-- BETAALPAGINA -->
+<section class="view" id="v-betalen" role="tabpanel" aria-labelledby="t-betalen">
+  <h1 style="font-size:clamp(26px,6vw,36px)">Bestel uw Wijndegustatie-app</h1>
+  <p class="lede">Drie stappen: laad uw document op, betaal, en uw app wordt voor u klaargezet.</p>
+
+  <div class="note big" role="note"><b>Goed om te weten:</b> ook ná het opladen van uw PDF kunt u nog alles aanpassen.
+    <ul>
+      <li>uw degustatietafels</li>
+      <li>uw wijnen</li>
+      <li>uw logo</li>
+      <li>uw contactgegevens</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>1. Laad uw PDF op</h2>
+    <p>Dit is uw tasting-document met de wijnen. Wij ontvangen het op <b>info@tech-logica.be</b>.</p>
+    <label class="drop" id="drop" for="pdf">
+      <input type="file" id="pdf" accept="application/pdf,.pdf">
+      <div id="drop-t"><b>Tik om uw PDF te kiezen</b><br><span class="lede">of sleep het bestand hierheen</span></div>
+    </label>
+    <label class="f" for="co">Bedrijfsnaam</label>
+    <input type="text" id="co" autocomplete="organization">
+    <label class="f" for="em">Uw e-mailadres</label>
+    <input type="email" id="em" autocomplete="email">
+    <div class="row" style="margin-top:16px">
+      <button class="btn" id="send">Verstuur per e-mail</button>
+      <button class="btn ghost" id="copy-addr">Kopieer e-mailadres</button>
+    </div>
+    <div class="msg" id="send-msg" role="status"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Betaal</h2>
+    <h3>Met Bancontact</h3>
+    <p>Betaal veilig online met uw Bancontact-kaart of -app.</p>
+    <button class="btn gold" id="bc">Betaal met Bancontact</button>
+    <div class="msg" id="bc-msg" role="status"></div>
+
+    <h3 style="margin-top:26px">Of per overschrijving</h3>
+    <dl class="kv">
+      <div><dt>Begunstigde</dt><dd>Tech-Logica BV <button class="copy" data-copy="Tech-Logica BV">Kopieer</button></dd></div>
+      <div><dt>Rekeningnummer (IBAN)</dt><dd>BE20 0018 9887 7656 <button class="copy" data-copy="BE20 0018 9887 7656">Kopieer</button></dd></div>
+      <div><dt>BTW-nummer</dt><dd>BE 0761.838.394 <button class="copy" data-copy="BE 0761.838.394">Kopieer</button></dd></div>
+      <div id="amt-row" style="display:none"><dt>Bedrag</dt><dd id="amt"></dd></div>
+      <div><dt>Mededeling</dt><dd>Uw bedrijfsnaam + “Wijndegustatie”</dd></div>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>3. Wij zetten uw app klaar</h2>
+    <ol class="steps">
+      <li><span>Wij ontvangen uw PDF en uw betaling.</span></li>
+      <li><span>Uw app wordt gegenereerd met uw wijnen en logo.</span></li>
+      <li><span>U past tafels, wijnen, logo en contactgegevens nog aan waar nodig en deelt de link met uw bezoekers.</span></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+<footer>Tech-Logica BV · BTW BE 0761.838.394 · <a href="mailto:info@tech-logica.be">info@tech-logica.be</a></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>{
+const MAIL='info@tech-logica.be';
+const PRIJS='€ 784,00 excl. btw (€ 948,64 incl. 21% btw)';
+const BANCONTACT_URL='';   // link naar uw Bancontact/Mollie/Stripe-betaalpagina
+const PAY_URL='https://tech-logica.be/degustatie/#betalen'; // link naar de betaalpagina
+const MONTHS=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const $=s=>document.querySelector(s);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function payUrl(){if(PAY_URL)return PAY_URL;try{return location.href.split('#')[0]+'#betalen'}catch(e){return '#betalen'}}
+const mt=(subject,body)=>'mailto:'+MAIL+'?subject='+encodeURIComponent(subject)+(body?'&body='+encodeURIComponent(body):'');
+
+/* ---------- navigatie ---------- */
+const VIEWS=['email','betalen'];
+function show(v,push){
+  if(!VIEWS.includes(v))v='email';
+  VIEWS.forEach(n=>{
+    $('#v-'+n).classList.toggle('on',n===v);
+    $('#t-'+n).setAttribute('aria-selected',n===v?'true':'false');
+  });
+  if(push){try{history.replaceState(null,'','#'+v)}catch(e){try{location.hash=v}catch(e2){}}}
+  window.scrollTo({top:0});
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-v]');if(t){show(t.dataset.v,true);return}
+  const g=e.target.closest('[data-go]');if(g){e.preventDefault();show(g.dataset.go,true);return}
+  const c=e.target.closest('[data-copy]');if(c)doCopy(c.dataset.copy);
+});
+addEventListener('hashchange',()=>show((location.hash||'').slice(1)));
+
+async function doCopy(txt,okMsg){
+  try{await navigator.clipboard.writeText(txt);toast(okMsg||'Gekopieerd')}
+  catch(e){toast('Kopiëren is niet gelukt. Selecteer de tekst en kopieer handmatig.')}
+}
+
+/* ---------- e-mail ---------- */
+function emailHtml(){
+  const W='#7b1e3a',G='#b8893b',F='font-family:Georgia,\'Times New Roman\',serif;',S='font-family:Arial,Helvetica,sans-serif;';
+  const pay=esc(payUrl());
+  const feat=[
+    ['Stuur uw degustatielijst door','U laadt uw PDF of Word-lijst op en de app staat klaar, met uw logo.'],
+    ['Eenvoudig beheer','Wijnen toevoegen, verwijderen, verslepen tussen tafels, uitverkocht markeren.'],
+    ['Winkelmandje','Klanten stellen een winkelmandje samen met de wijnen die ze willen kopen: min en plus, totaal excl. en incl. btw, optioneel btw-nummer.'],
+    ['Sterren en “wil proeven”','Bezoekers bewaren hun favorieten.'],
+    ['Prijs, actieprijs en uitleg','Per wijn.'],
+    ['Bestelling per e-mail','Eén tik en de bestelling staat in uw mailbox.'],
+    ['Zoeken en filteren','Op type (wit, rosé, rood, bubbels, overig) en op nieuwe wijnen.'],
+    ['Per proeftafel en wijnhuis','Overzichtelijk en inklapbaar.']
+  ].map(([a,b])=>`<tr><td valign="top" style="padding:6px 12px 6px 0;color:${G};${S}font-size:18px;width:22px">&#10003;</td><td style="padding:6px 0;${S}font-size:16px;line-height:1.5;color:#2b1d1a"><b>${a}.</b> ${b}</td></tr>`).join('');
+  const months=MONTHS.map(m=>`<a href="${esc(mt('Mijn degustatie gaat door in '+m,'Mijn degustatie gaat door in '+m+'. Mail mij graag twee maanden vooraf opnieuw over de Wijndegustatie-app.'))}" style="display:inline-block;margin:0 6px 8px 0;padding:9px 14px;border:1px solid ${G};border-radius:20px;color:${W};text-decoration:none;${S}font-size:14px;background:#fffaf0">${m}</a>`).join('');
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f1e4"><tr><td align="center" style="padding:0">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#fffaf0">
+<tr><td style="background:${W};padding:20px 28px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="width:40px;height:40px;background:${G};border-radius:20px;text-align:center;color:#ffffff;${F}font-size:22px;font-weight:bold">W</td><td style="padding-left:12px;color:#ffffff;${F}font-size:21px;font-weight:bold">Wijndegustatie<div style="${S}font-size:13px;font-weight:normal;opacity:.85">De proef-app voor uw degustatie</div></td></tr></table></td></tr>
+<tr><td style="padding:30px 28px 8px"><h1 style="margin:0 0 12px;${F}font-size:28px;line-height:1.2;color:${W}">Tot 30% meer wijn verkocht na uw degustatie</h1>
+<p style="margin:0 0 16px;${S}font-size:17px;line-height:1.55;color:#2b1d1a">Beste wijnliefhebber,</p>
+<p style="margin:0 0 16px;${S}font-size:17px;line-height:1.55;color:#2b1d1a">Met onze Wijndegustatie-app krijgen uw bezoekers de hele degustatie in hun zak: wijnen bekijken, sterren geven, favorieten bewaren en meteen bestellen.</p></td></tr>
+<tr><td style="padding:0 28px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3e6d2;border-radius:16px"><tr><td style="padding:18px 20px;width:96px;${F}font-size:46px;font-weight:bold;color:${G}">30%</td><td style="padding:18px 20px 18px 0;${S}font-size:16px;line-height:1.5;color:#2b1d1a"><b>Tot 30% meer wijn verkocht</b> op en na de degustatieavonden door het gebruik van de app.</td></tr></table></td></tr>
+<tr><td style="padding:16px 28px 0"><h2 style="margin:0 0 8px;${F}font-size:21px;color:${W}">Meer mond-aan-mondreclame</h2><p style="margin:0;${S}font-size:16px;line-height:1.55;color:#2b1d1a">Uw bezoekers vinden de wijnen achteraf makkelijk terug en tonen ze aan vrienden en familie.</p></td></tr>
+<tr><td style="padding:22px 28px 0"><h2 style="margin:0;${F}font-size:21px;color:${W}">Bestel</h2></td></tr>
+<tr><td align="center" style="padding:12px 28px 6px"><a href="${pay}" style="display:inline-block;background:${W};color:#ffffff;${S}font-size:18px;font-weight:bold;text-decoration:none;padding:16px 30px;border-radius:14px">Bestel uw app op de betaalpagina</a><div style="${S}font-size:16px;color:#2b1d1a;padding-top:12px"><b>€ 784 excl. btw</b></div><div style="${S}font-size:13px;color:#6f5d55;padding-top:6px">Na het opladen van uw PDF gaan wij aan de slag, binnen de drie dagen wordt uw app klaargezet.</div><div style="${S}font-size:15px;line-height:1.55;color:#2b1d1a;padding-top:16px;text-align:left"><b>Liever rechtstreeks?</b> U kunt uw PDF ook mailen naar <a href="mailto:${MAIL}" style="color:${W}">${MAIL}</a> en het bedrag overschrijven naar rekeningnummer <b>BE20 0018 9887 7656</b>.</div></td></tr>
+<tr><td style="padding:22px 28px 0"><h2 style="margin:0 0 8px;${F}font-size:21px;color:${W}">De belangrijkste features</h2><table role="presentation" cellpadding="0" cellspacing="0" width="100%">${feat}</table></td></tr>
+<tr><td style="padding:24px 28px 0"><h2 style="margin:0 0 8px;${F}font-size:21px;color:${W}">Vragen of suggesties?</h2><p style="margin:0 0 14px;${S}font-size:16px;line-height:1.55;color:#2b1d1a">Heeft u een vraag, of een idee om de app nog beter te maken? Laat het ons weten.</p><a href="${esc(mt('Vraag of suggestie Wijndegustatie-app','Mijn vraag of suggestie:\n\n'))}" style="display:inline-block;background:${G};color:#ffffff;${S}font-size:16px;font-weight:bold;text-decoration:none;padding:14px 26px;border-radius:14px">Stel een vraag of doe een suggestie</a></td></tr>
+<tr><td style="padding:22px 28px 0"><hr style="border:0;border-top:1px solid #e6d9c0;margin:0"></td></tr>
+<tr><td style="padding:18px 28px 0"><h3 style="margin:0 0 8px;${F}font-size:18px;color:${W}">Valt uw degustatie op een ander moment?</h3><p style="margin:0 0 12px;${S}font-size:15px;line-height:1.5;color:#2b1d1a">Wanneer gaat uw degustatie door? Wij mailen u opnieuw twee maanden voor uw degustatie.</p><div>${months}</div></td></tr>
+<tr><td style="padding:22px 28px 30px"><p style="margin:0;${S}font-size:14px;line-height:1.5;color:#6f5d55">Wilt u geen verdere communicatie meer ontvangen? Antwoord dan op deze e-mail met <b>AFMELDEN</b>.</p>
+<p style="margin:22px 0 0;${S}font-size:12px;line-height:1.5;color:#8a7a70">Tech-Logica BV · BTW BE 0761.838.394 · <a href="mailto:${MAIL}" style="color:#8a7a70">${MAIL}</a></p></td></tr>
+</table></td></tr></table>`;
+}
+function renderMail(){$('#mail-root').innerHTML=emailHtml()}
+$('#copy-html').onclick=()=>doCopy(emailHtml(),'HTML-code gekopieerd');
+$('#copy-rich').onclick=async()=>{
+  const html=emailHtml();
+  try{
+    if(window.ClipboardItem){
+      await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([$('#mail-root').innerText],{type:'text/plain'})})]);
+      toast('E-mail gekopieerd. Plak hem in uw e-mailprogramma.');return;
+    }
+  }catch(e){}
+  doCopy(html,'HTML-code gekopieerd');
+};
+
+/* ---------- betaalpagina ---------- */
+let file=null;
+function setFile(f){
+  file=f||null;
+  $('#drop').classList.toggle('has',!!file);
+  $('#drop-t').innerHTML=file?'<b>✓ '+esc(file.name)+'</b><br><span class="lede">'+Math.max(1,Math.round(file.size/1024))+' kB · tik om te wijzigen</span>':'<b>Tik om uw PDF te kiezen</b><br><span class="lede">of sleep het bestand hierheen</span>';
+}
+$('#pdf').onchange=e=>{
+  const f=e.target.files[0];
+  if(f&&!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){toast('Kies een PDF-bestand.');e.target.value='';return setFile(null)}
+  setFile(f);
+};
+const dz=$('#drop');
+['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault()}));
+dz.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f&&/\.pdf$/i.test(f.name))setFile(f);else toast('Kies een PDF-bestand.')});
+function msg(id,t){const m=$(id);m.textContent=t;m.classList.add('on')}
+$('#send').onclick=()=>{
+  const co=$('#co').value.trim(),em=$('#em').value.trim();
+  if(!file){toast('Kies eerst uw PDF.');return}
+  if(!co){toast('Vul uw bedrijfsnaam in.');$('#co').focus();return}
+  if(!/^\S+@\S+\.\S+$/.test(em)){toast('Vul een geldig e-mailadres in.');$('#em').focus();return}
+  const body='Bedrijf: '+co+'\nE-mail: '+em+'\nBestand: '+file.name+'\n\nIk laad mijn tasting-document op voor de Wijndegustatie-app. (Voeg het PDF-bestand als bijlage toe.)';
+  msg('#send-msg','Uw e-mailprogramma opent met een voorbereide e-mail aan '+MAIL+'. Voeg het bestand “'+file.name+'” als bijlage toe en verstuur. Opent er niets? Stuur uw PDF dan rechtstreeks naar '+MAIL+'.');
+  try{const a=document.createElement('a');a.href=mt('Wijndegustatie-app – PDF van '+co,body);a.click()}catch(e){}
+};
+$('#copy-addr').onclick=()=>doCopy(MAIL,'E-mailadres gekopieerd');
+$('#bc').onclick=()=>{
+  if(BANCONTACT_URL){try{const a=document.createElement('a');a.href=BANCONTACT_URL;a.target='_blank';a.rel='noopener';a.click()}catch(e){}return}
+  msg('#bc-msg','Betalen met Bancontact is nog niet geactiveerd. Betaal ondertussen via overschrijving hieronder, of mail ons op '+MAIL+'.');
+};
+if(PRIJS){$('#amt-row').style.display='';$('#amt').textContent=PRIJS}
+
+renderMail();
+show((location.hash||'').slice(1));
+}</script>
+</body>
+</html>
